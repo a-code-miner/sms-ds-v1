@@ -1,0 +1,49 @@
+/* styles/globals.css */
+
+@import './iransans.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: 59, 130, 246;
+  }
+
+  html, body, * {
+    font-family: 'IRANSans', ui-sans-serif, system-ui, sans-serif !important;
+  }
+
+  [dir="rtl"] .space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+    --tw-space-x-reverse: 1;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 text-gray-800 hover:bg-gray-300 focus:ring-gray-500 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600;
+  }
+  
+  .input {
+    @apply block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm dark:bg-gray-800 dark:border-gray-600 dark:text-white;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-md dark:bg-gray-800 dark:border dark:border-gray-700;
+  }
+  
+  .ribbon-button {
+    @apply px-4 py-2 text-base rounded-lg font-semibold bg-gradient-to-r from-blue-100 via-white to-blue-50 border border-blue-200 shadow-sm hover:from-blue-200 hover:to-blue-100 hover:shadow-lg transition-all duration-200 dark:bg-gradient-to-r dark:from-gray-800 dark:via-gray-900 dark:to-gray-800 dark:border-gray-700 dark:text-blue-200 dark:hover:from-gray-700 dark:hover:to-gray-900;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
