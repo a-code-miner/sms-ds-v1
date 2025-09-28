@@ -114,7 +114,7 @@ export default function RegisterPage() {
                             loading={isLoading}
                             disabled={isLoading}
                         >
-                            {isLoading ? <LoadingSpinner size="sm" className="ml-2" /> : null}
+                            {isLoading ? <LoadingSpinner size="sm" className='inline-flex -mt-2 -mr-1' /> : null}
                             ثبت نام
                         </Button>
                     </div>

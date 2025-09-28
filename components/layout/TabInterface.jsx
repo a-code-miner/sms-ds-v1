@@ -120,7 +120,7 @@ const TabInterface = ({ tabs, ribbons, children }) => {
                         const isActive = activeTab === idx;
                         return (
                             <button
-                                key={tab.id || idx}
+                                key={`${tab.id || 'tab'}-${idx}`}
                                 className={`relative flex items-center gap-3 px-8 py-4 text-sm font-medium transition-all duration-200 focus:outline-none group ${isActive
                                     ? 'text-blue-700 dark:text-blue-400 bg-white dark:bg-gray-900'
                                     : 'text-gray-600 hover:text-blue-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-blue-400 dark:hover:bg-gray-800/50'

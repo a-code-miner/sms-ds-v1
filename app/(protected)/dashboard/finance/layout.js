@@ -13,6 +13,7 @@ const financeTabs = [
     { id: 'student-levels', name: 'سطوح شاگردان', route: '/dashboard/finance/student-levels' },
     { id: 'fees', name: 'فیس', route: '/dashboard/finance/fees' },
     { id: 'salaries', name: 'معاش‌ها', route: '/dashboard/finance/salaries' },
+    { id: 'salaries', name: 'گزارش‌ها', route: '/dashboard/finance/reports' },
 ]
 
 const financeRibbons = [

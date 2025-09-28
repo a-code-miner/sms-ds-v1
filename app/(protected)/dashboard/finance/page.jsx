@@ -1,13 +1,14 @@
 // app/(protected)/dashboard/finance/page.jsx
 'use client'
 import { useState, useEffect } from 'react'
-import { mockFinanceApi } from '@/lib/mockApi'
+// import { mockFinanceApi } from '@/lib/mockApi'
 import Table from '@/components/ui/Table'
 import LoadingSpinner from '@/components/ui/LoadingSpinner'
 import Button from '@/components/ui/Button'
 import IncomeForm from '@/components/finance/IncomeForm'
 import ExpenseForm from '@/components/finance/ExpenseForm'
 import ProtectedRoute from '@/components/auth/ProtectedRoute'
+import { financeApi } from '@/lib/financeApi'
 
 export default function FinanceDashboard() {
     const [financialData, setFinancialData] = useState([])
@@ -18,16 +19,15 @@ export default function FinanceDashboard() {
         const fetchFinancialData = async () => {
             try {
                 setLoading(true)
-                const response = await mockFinanceApi.getAll()
-                setFinancialData(response.data)
+                const allData = await financeApi.getAllFinancialData();
+                setFinancialData(allData);
             } catch (err) {
-                setError(err.message)
+                setError(err?.response?.data?.message || err.message || 'خطای شبکه یا سرور')
             } finally {
                 setLoading(false)
             }
         }
-
-        fetchFinancialData()
+        fetchFinancialData();
     }, [])
 
 
@@ -63,14 +63,28 @@ export default function FinanceDashboard() {
         setShowIncomeForm(false)
     }
     const handleIncomeSubmit = async (data) => {
-        const res = await mockFinanceApi.createIncome(data)
-        setFinancialData([{ ...res.data, type: 'income' }, ...financialData])
-        setShowIncomeForm(false)
+        try {
+            setLoading(true);
+            const res = await financeApi.createIncome(data);
+            setFinancialData([{ ...res.data, type: 'income' }, ...financialData]);
+            setShowIncomeForm(false);
+        } catch (err) {
+            setError(err?.response?.data?.message || err.message || 'خطا در ثبت درآمد');
+        } finally {
+            setLoading(false);
+        }
     }
     const handleExpenseSubmit = async (data) => {
-        const res = await mockFinanceApi.createExpense(data)
-        setFinancialData([{ ...res.data, type: 'expense' }, ...financialData])
-        setShowExpenseForm(false)
+        try {
+            setLoading(true);
+            const res = await financeApi.createExpense(data);
+            setFinancialData([{ ...res.data, type: 'expense' }, ...financialData]);
+            setShowExpenseForm(false);
+        } catch (err) {
+            setError(err?.response?.data?.message || err.message || 'خطا در ثبت هزینه');
+        } finally {
+            setLoading(false);
+        }
     }
 
     return (

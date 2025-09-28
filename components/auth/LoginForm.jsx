@@ -9,6 +9,7 @@ import { loginSchema } from '@/utils/validators'
 import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import LoadingSpinner from '@/components/ui/LoadingSpinner'
+import Link from 'next/link'
 
 const LoginForm = () => {
     const [isLoading, setIsLoading] = useState(false)
@@ -85,6 +86,13 @@ const LoginForm = () => {
                     {isLoading ? <LoadingSpinner size="sm" className='inline-flex -mt-2 -mr-1' /> : null}
                     ورود
                 </Button>
+            </div>
+            <div>
+                <p className='text-center'>
+                    حساب کاربری ندارید؟
+                    <Link className='text-blue-500' href={'/register'}> اینجا </Link>
+                    کلیک کنید.
+                </p>
             </div>
         </form>
     )

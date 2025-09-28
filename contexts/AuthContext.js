@@ -2,6 +2,7 @@
 'use client'
 import { createContext, useContext, useState, useEffect } from 'react'
 import { mockAuthApi } from '@/lib/mockApi'
+import { authApi } from '@/lib/auth'
 
 const AuthContext = createContext({})
 
@@ -72,7 +73,7 @@ export const AuthProvider = ({ children }) => {
         login,
         logout,
         isAuthenticated: !!user && !!user.role,
-            loading,   // ✅ اضافه شد
+        loading,   // ✅ اضافه شد
     }
 
     return (
